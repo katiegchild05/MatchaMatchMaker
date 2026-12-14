@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a9c78b">
+<title>Matcha Matchmaker — Matcha Social</title>
+<style>
+  :root {
+    --sage:#a9c78b; --sage-dark:#496044; --cream:#f5f3ee; --brown:#60351d;
+    --pink:#f7c8cb; --sand:#e9e2d1; --blue:#cbdbe3; --ink:#282720;
+    --muted:#77756d; --white:#fffefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+  .page{max-width:1040px;margin:0 auto;padding:28px 24px 42px}
+  header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b8b4a9;padding:8px 0 18px;gap:16px}
+  .brand{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+  .brand span{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:18px;margin-left:5px}
+  .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  main{display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:start;padding-top:44px}
+  .intro{position:sticky;top:24px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(42px,6vw,66px);line-height:.98;letter-spacing:-.045em;margin:15px 0 18px}
+  h1 em{color:var(--sage-dark);font-weight:400}
+  .intro p{max-width:340px;color:#626057;line-height:1.7;font-size:14px}
+  .decor{display:flex;gap:9px;margin-top:32px;align-items:center}
+  .decor span{display:block;width:48px;height:48px;border-radius:50%}
+  .decor span:nth-child(1){background:var(--sage)}
+  .decor span:nth-child(2){background:var(--pink)}
+  .decor span:nth-child(3){background:var(--sand)}
+  .decor span:nth-child(4){background:var(--blue)}
+  .quiz-card{background:var(--white);border:1px solid #e5e0d5;border-radius:4px;padding:28px 30px;box-shadow:0 12px 35px #493b2510}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .track{height:4px;background:#eeeae1;margin:12px 0 30px;overflow:hidden}
+  .fill{height:100%;width:20%;background:var(--sage);transition:width .25s ease}
+  .question-number{font-size:11px;color:var(--sage-dark);letter-spacing:.15em;text-transform:uppercase}
+  h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:30px;line-height:1.15;margin:10px 0 8px}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .option{background:#fff;border:1px solid #e3dfd5;text-align:left;padding:15px 14px;min-height:76px;cursor:pointer;color:var(--ink);transition:.18s;border-radius:3px}
+  .option:hover{border-color:var(--sage-dark);transform:translateY(-1px)}
+  .option.selected{border:1.5px solid var(--sage-dark);background:#f0f5e9}
+  .option strong{display:block;font-family:Georgia,serif;font-size:16px;font-weight:400;margin-bottom:5px}
+  .option small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:25px;gap:12px}
+  button{font:inherit;cursor:pointer}
+  .back{border:0;background:transparent;color:var(--muted);padding:12px 0;font-size:12px}
+  .next{border:0;background:var(--sage-dark);color:white;padding:13px 22px;border-radius:2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .next:disabled{opacity:.35;cursor:not-allowed}
+  .result{display:none}
+  .result-kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage-dark)}
+  .drink-name{font-family:Georgia,serif;font-size:clamp(34px,5vw,48px);font-weight:400;line-height:1.05;margin:10px 0}
+  .drink-sub{font-size:13px;color:var(--muted);line-height:1.6}
+  .drink-art{margin:24px 0;background:var(--sand);min-height:175px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .cup{width:118px;height:112px;border-radius:8px 8px 30px 30px;background:linear-gradient(90deg,#f7f6ef,#fffefa 45%,#e9e7dc);border:2px solid #d8d3c7;position:relative;box-shadow:0 13px 18px #4a3b2418}
+  .cup:before{content:"";position:absolute;left:0;right:0;top:13px;height:12px;background:#9fbd7e;border-radius:50%}
+  .cup:after{content:"";position:absolute;left:12px;right:12px;top:25px;height:68px;background:linear-gradient(90deg,#9dbb79,#c5d8a4 50%,#a4c281);border-radius:3px 3px 20px 20px}
+  .cup-mark{position:absolute;z-index:2;top:53px;left:0;right:0;text-align:center;font-family:Georgia,serif;font-style:italic;color:#526344;font-size:17px}
+  .recipe{background:#f5f3ee;padding:18px 20px;margin-top:16px}
+  .recipe h3{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:0 0 12px}
+  .recipe ul{margin:0;padding-left:18px;color:#5d5a51;font-size:13px;line-height:1.9}
+  .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .secondary-btn{background:transparent;border:1px solid #c9c3b7;color:var(--ink);padding:12px 16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .note{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.5}
+  footer{border-top:1px solid #d4d0c6;margin-top:50px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;color:#89867d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:720px){.page{padding:18px 16px 30px}main{grid-template-columns:1fr;gap:25px;padding-top:28px}.intro{position:static}.intro p{max-width:520px}.decor{display:none}.quiz-card{padding:22px 18px}footer{margin-top:30px}.eyebrow{font-size:9px}}
+  @media(max-width:420px){.options{grid-template-columns:1fr}.option{min-height:65px}header{align-items:flex-start;flex-direction:column}.quiz-card{padding:20px 15px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">Matcha Social <span>presents</span></div>
+    <div class="eyebrow">A little guide to your next favorite matcha</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">A five-question flavor finder</div>
+      <h1>Find your<br><em>matcha</em> match.</h1>
+      <p>Not sure what to order? Answer a few quick questions about the flavors and textures you love. We'll mix up a matcha latte recommendation that fits your taste.</p>
+      <div class="decor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+    <section class="quiz-card" aria-live="polite">
+      <div id="quiz">
+        <div class="progress-top"><span id="step-label">Question 01 / 05</span><span id="percent">20%</span></div>
+        <div class="track"><div class="fill" id="progress"></div></div>
+        <div class="question-number" id="q-kicker">FIRST, THE FLAVOR</div>
+        <h2 id="q-title">Which flavor profile sounds most like you?</h2>
+        <p class="hint" id="q-hint">Go with your first instinct. There are no wrong answers.</p>
+        <div class="options" id="options"></div>
+        <div class="actions">
+          <button class="back" id="back" type="button" disabled>← Back</button>
+          <button class="next" id="next" type="button" disabled>Next question →</button>
+        </div>
+      </div>
+      <div class="result" id="result">
+        <div class="result-kicker">Your match is in</div>
+        <div class="drink-name" id="drink-name">The Soft Landing</div>
+        <p class="drink-sub" id="drink-description"></p>
+        <div class="drink-art" aria-label="Illustration of a creamy green matcha latte"><div class="cup"><div class="cup-mark">matcha</div></div></div>
+        <div class="recipe">
+          <h3>Your latte, made your way</h3>
+          <ul id="recipe-list"></ul>
+        </div>
+        <p class="note" id="match-note"></p>
+        <div class="result-actions">
+          <button class="next" id="restart" type="button">Retake the quiz</button>
+          <button class="secondary-btn" id="copy" type="button">Copy my match</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Matcha Social · Matcha Matchmaker</span><span>Made for the love of a good cup</span></footer>
+</div>
+<script>
+const questions = [
+ {kicker:"FIRST, THE FLAVOR",title:"Which flavor profile sounds most like you?",hint:"Go with your first instinct. There are no wrong answers.",opts:[
+  ["Earthy & classic","Let the matcha do the talking.","classic"],["Sweet & cozy","A little sweetness makes it better.","cozy"],["Fresh & fruity","Bright, playful flavors, please.","fruit"],["Floral & delicate","Something subtle and unexpected.","floral"]]},
+ {kicker:"SWEETNESS CHECK",title:"How sweet do you like your latte?",hint:"Think about your ideal everyday order.",opts:[
+  ["Barely sweet","Just enough to soften the matcha.","low"],["A little sweet","Balanced, not dessert-like.","medium"],["Pretty sweet","A treat in a cup.","high"]]},
+ {kicker:"THE MILK MATTERS",title:"What's your milk of choice?",hint:"Choose the one you'd reach for most often.",opts:[
+  ["Oat milk","Creamy, mellow, and naturally sweet.","oat"],["Whole milk","Rich and classic.","whole"],["Almond milk","Light with a subtle nuttiness.","almond"],["Coconut milk","A little tropical and silky.","coconut"]]},
+ {kicker:"TEXTURE NOTES",title:"What's your ideal sip?",hint:"The little details make the latte.",opts:[
+  ["Light & refreshing","Smooth, easy, and not too heavy.","light"],["Creamy & silky","A velvety, full-bodied sip.","creamy"],["Icy & crisp","Cold, bright, and extra refreshing.","icy"]]},
+ {kicker:"LAST LITTLE DETAIL",title:"Pick the mood you're in today.",hint:"This helps us give your drink its finishing touch.",opts:[
+  ["Keep it simple","A classic I can come back to.","simple"],["A little adventure","Surprise me with a flavor twist.","adventure"],["A cozy moment","Something comforting and mellow.","comfort"]]}
+];
+let step=0, answers={};
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[step]; $("step-label").textContent=`Question ${String(step+1).padStart(2,"0")} / 05`;
+ $("percent").textContent=`${(step+1)*20}%`; $("progress").style.width=`${(step+1)*20}%`;
+ $("q-kicker").textContent=q.kicker; $("q-title").textContent=q.title; $("q-hint").textContent=q.hint;
+ $("options").innerHTML="";
+ q.opts.forEach(([name,desc,val])=>{
+  const b=document.createElement("button");b.type="button";b.className="option"+(answers[step]===val?" selected":"");
+  b.innerHTML=`<strong>${name}</strong><small>${desc}</small>`;
+  b.setAttribute("aria-pressed",answers[step]===val?"true":"false");
+  b.onclick=()=>{answers[step]=val;renderOptions();$("next").disabled=false};$("options").appendChild(b);
+ });
+ $("back").disabled=step===0;$("next").disabled=!answers[step];
+ $("next").textContent=step===4?"Find my match →":"Next question →";
+}
+function renderOptions(){
+ [...$("options").children].forEach((b,i)=>{const val=questions[step].opts[i][2];b.classList.toggle("selected",answers[step]===val);b.setAttribute("aria-pressed",answers[step]===val?"true":"false")});
+}
+$("back").onclick=()=>{if(step>0){step--;render()}};
+$("next").onclick=()=>{if(!answers[step])return;if(step<4){step++;render()}else showResult()};
+function showResult(){
+ const a=answers;
+ let name,desc,flavor,extras=[];
+ if(a[0]==="fruit" || a[4]==="adventure"){name="The Green Getaway";flavor="strawberry or a touch of yuzu";desc="A bright, playful matcha with a fresh fruit note. It's lively without hiding the gentle earthiness of the tea.";extras=["Matcha + a splash of warm water","Your milk of choice","A small amount of strawberry purée or yuzu syrup","Ice, then stir or shake until silky"];}
+ else if(a[0]==="floral"){name="The Garden Party";flavor="a hint of lavender";desc="Soft floral notes meet mellow matcha for a delicate, aromatic latte. A little unexpected, but still easy to love.";extras=["Matcha + a splash of warm water","Your milk of choice","A small amount of lavender syrup","Ice and a gentle stir"];}
+ else if(a[0]==="cozy" || a[1]==="high" || a[4]==="comfort"){name="The Sweet Spot";flavor="vanilla";desc="A comforting, dessert-leaning matcha with a rounded vanilla finish. Think cozy café treat, without going overboard.";extras=["Matcha + a splash of warm water","Your milk of choice","Vanilla syrup, adjusted to taste","Pour over ice or enjoy warm"];}
+ else if(a[0]==="classic" && a[1]==="low" && a[4]==="simple"){name="The Matcha Moment";flavor="no added flavor";desc="A clean, classic matcha latte that lets the tea shine. Smooth, gently earthy, and easy to make part of your everyday ritual.";extras=["Matcha + a splash of warm water","Your milk of choice","No added flavor needed","Whisk until smooth; pour over ice or enjoy warm"];}
+ else {name="The Soft Landing";flavor="a touch of honey";desc="A balanced, creamy matcha with just enough sweetness to round out its earthy notes. Familiar, soothing, and never too much.";extras=["Matcha + a splash of warm water","Your milk of choice","A little honey, stirred in to taste","Pour over ice or enjoy warm"];}
+ const milk={oat:"oat milk",whole:"whole milk",almond:"almond milk",coconut:"coconut milk"}[a[2]]||"your favorite milk";
+ const sweet={low:"lightly sweetened",medium:"gently sweetened",high:"sweetened to your taste"}[a[1]];
+ const texture={light:"Keep the milk pour light for a fresher finish.",creamy:"Use a little extra milk for a silkier texture.",icy:"Shake well with plenty of ice for a crisp finish."}[a[3]];
+ $("drink-name").textContent=name;$("drink-description").textContent=desc;
+ $("recipe-list").innerHTML="";
+ const items=[`Whisk 1–2 tsp matcha with a splash of warm water until smooth`,`Add ${milk} (${sweet})`,`Finish with ${flavor}`,texture];
+ items.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("recipe-list").appendChild(li)});
+ $("match-note").textContent="Your result is a starting point, not a rule. Adjust the sweetness and flavor to suit your taste.";
+ $("quiz").style.display="none";$("result").style.display="block";
+}
+$("restart").onclick=()=>{step=0;answers={};$("result").style.display="none";$("quiz").style.display="block";render()};
+$("copy").onclick=async()=>{const txt=`My Matcha Matchmaker result: ${$("drink-name").textContent}\n${$("drink-description").textContent}\n${[...$("recipe-list").children].map(x=>"• "+x.textContent).join("\n")}`;try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied!"}catch(e){$("copy").textContent="Select to copy";}};
+render();
+</script>
+</body>
+</html>
